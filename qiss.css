@@ -92,6 +92,9 @@ row-split, column-split {
   display: flex;
   align-items: center;
 }
+row-split {
+  gap: 2px;
+}
 row-split > *, column-split > * {
   flex: 1;
 }
