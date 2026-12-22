@@ -388,7 +388,7 @@ const Paging = makeComponent("paging", function(props) {
   row.append(IconButton("chevron_right", {
     disabled: leftArrowDisabled,
     onClick: (/**@type {MouseEvent}*/event) => {
-      if (event.shiftKey || event.ctrlKey) changeState({pageIndex: 0});
+      if (event.ctrlKey || event.shiftKey) changeState({pageIndex: 0});
       else changeState({pageIndex: pageIndex - 1});
     },
     style: {transform: "rotate(180deg)", overflow: "hidden"},
@@ -397,7 +397,7 @@ const Paging = makeComponent("paging", function(props) {
   row.append(IconButton("chevron_right", {
     disabled: rightArrowDisabled,
     onClick: (event) => {
-      if (event.shiftKey || event.ctrlKey) changeState({pageIndex: pageCount - 1});
+      if (event.ctrlKey || event.shiftKey) changeState({pageIndex: pageCount - 1});
       else changeState({pageIndex: pageIndex + 1});
     },
     attribute: {title: rightArrowDisabled ? "": "Ctrl or shift click to go to the end"},
@@ -934,12 +934,12 @@ const Root = makeComponent("root", function() {
     switch (event.key) {
     case "ArrowLeft": {
       if (leftArrowDisabled) return;
-      if (event.ctrlKey) changeState({pageIndex: 0});
+      if (event.ctrlKey || event.shiftKey) changeState({pageIndex: 0});
       else changeState({pageIndex: pageIndex - 1});
     } break;
     case "ArrowRight": {
       if (rightArrowDisabled) return;
-      if (event.ctrlKey) changeState({pageIndex: pageCount-1});
+      if (event.ctrlKey || event.shiftKey) changeState({pageIndex: pageCount-1});
       else changeState({pageIndex: pageIndex + 1});
     } break;
     }
