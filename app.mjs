@@ -426,7 +426,7 @@ const Table = makeComponent("table", function(props) {
       attribute: {dataSortable: !disableSorting, dataSort},
       events: !disableSorting ? {click: () => onChangeSort(getNextSort(sort, id))} : {},
     }));
-    tableHeader.append(span(label));
+    tableHeader.append(span(label, {attribute: {title: column.tooltip}}));
     if (!disableSorting) tableHeader.append(Icon("arrow_downward", {className: ["table-sort-arrow"]}));
   }
   for (const row of rows) {
@@ -839,6 +839,7 @@ const Root = makeComponent("root", function() {
       {
         id: "R",
         label: "Rating",
+        tooltip: "Recent review rating",
         maxWidth: 76,
         render: (row, cell) => {
           cell.append(span(`${row.rating}%`, {
@@ -849,8 +850,9 @@ const Root = makeComponent("root", function() {
       },
       {
         id: "C",
-        label: "Count",
-        maxWidth: 76,
+        label: "Revs",
+        tooltip: "Total Reviews",
+        maxWidth: 64,
         render: (row, cell) => {
           let {reviews} = row;
           let unit = "";
@@ -904,6 +906,7 @@ const Root = makeComponent("root", function() {
       {
         id: "T",
         label: "Tags",
+        tooltip: "Top 20 tags by relevance",
         render: (row, cell) => {
           const tagsWrap = cell.append(RowWrap({className: "tags", style: {gap: 4}}));
           for (let i = 0; i < row.tags.length; i++) {
